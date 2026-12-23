@@ -3,19 +3,210 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kadr — Local Short-Form Video Studio</title>
+  <meta name="theme-color" content="#141519">
+  <meta name="description" content="Kadr Video Studio is a local-first Windows desktop studio for preparing, previewing, publishing, and analyzing short-form videos on YouTube, TikTok, and VK using official APIs.">
+  <title>Kadr Video Studio — Local-First Short-Form Video Publishing Studio</title>
+  <link rel="icon" type="image/x-icon" href="./favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
+  <link rel="icon" type="image/png" sizes="1024x1024" href="./kadr_icon_1024.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <article class="policy-page">
-    <h1>Kadr</h1>
-    <p><strong>Kadr</strong> is a local-first Windows desktop video studio that helps creators prepare, preview, publish, and track their own short-form videos on YouTube, TikTok, and VK using official APIs.</p>
-    <ul>
-      <li>Connects only accounts owned or managed by the user via OAuth 2.0 + PKCE.</li>
-      <li>Integrates TikTok Login Kit, Display API, and Content Posting API (Direct Post &amp; Inbox Drafts) with full creator info display, manual privacy selection (no default), editable captions, interaction controls, commercial content disclosure, and Music Usage Confirmation.</li>
-      <li>Stores all media, drafts, and encrypted tokens strictly locally using Windows DPAPI.</li>
-    </ul>
-    <p><a href="./privacy.html">Privacy Policy</a> · <a href="./terms.html">Terms of Service</a></p>
-  </article>
+  <aside class="sidebar">
+    <a class="brand" href="./">
+      <img class="brand-icon" src="./kadr_icon_1024.png" alt="Kadr Video Studio icon" width="36" height="36">
+      <span class="brand-text">
+        <strong>Kadr Video Studio</strong>
+        <small>Desktop App · Documentation</small>
+      </span>
+    </a>
+    <div class="nav-label">Workspace</div>
+    <nav class="side-nav" aria-label="Primary">
+      <a href="./" aria-current="page"><span class="ico">▦</span>Overview</a>
+      <a href="./features.html"><span class="ico">◈</span>Features &amp; APIs</a>
+      <a href="./composer.html"><span class="ico">♪</span>Compliance Demo</a>
+      <a href="./guide.html"><span class="ico">▤</span>Setup Guide</a>
+    </nav>
+    <hr class="nav-divider">
+    <div class="nav-label">Legal</div>
+    <nav class="side-nav" aria-label="Legal">
+      <a href="./privacy.html"><span class="ico">⛨</span>Privacy Policy</a>
+      <a href="./terms.html"><span class="ico">§</span>Terms of Service</a>
+    </nav>
+    <footer class="side-footer">
+      <span>Windows Desktop · v2</span>
+      <span>Local DPAPI Storage</span>
+      <span>© 2026 Kadr Video Studio</span>
+    </footer>
+  </aside>
+
+  <main class="shell">
+    <header class="topbar">
+      <span>Kadr Video Studio · Official Documentation &amp; Product Hub</span>
+      <div class="topbar-badges">
+        <span class="pill"><i></i>Local-First (Windows)</span>
+        <span class="pill accent">No Login Required</span>
+      </div>
+    </header>
+
+    <div class="page">
+      <section class="hero">
+        <div>
+          <div class="hero-brand">
+            <img class="hero-icon" src="./kadr_icon_1024.png" alt="Kadr Video Studio app icon" width="56" height="56">
+            <span class="pill good">Official API Integrations</span>
+          </div>
+          <h1>Kadr Video Studio</h1>
+          <p class="lead">
+            A local-first Windows desktop application for independent creators to prepare, preview, validate,
+            publish, and track their own short-form videos across <strong>TikTok</strong>, <strong>YouTube</strong>,
+            and <strong>VK Video</strong> — with zero cloud storage and encrypted local credentials.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="./composer.html">Try Interactive Compliance Demo</a>
+            <a class="btn" href="./features.html">Explore Features &amp; APIs</a>
+            <a class="btn" href="./guide.html">Read Setup Guide</a>
+          </div>
+        </div>
+        <figure class="shot-frame">
+          <img src="./assets/tiktok-composer.png" alt="Kadr Video Studio TikTok Direct Post composer screen showing creator info, video preview, manual privacy selector, interaction toggles, and Music Usage Confirmation" width="1280" height="900">
+          <figcaption class="shot-caption">Actual desktop UI — TikTok Content Posting API composer inside Kadr Video Studio.</figcaption>
+        </figure>
+      </section>
+
+      <section class="grid-3 section" aria-label="Key architecture facts">
+        <div class="stat-card">
+          <small>Supported Platforms</small>
+          <strong>3 Official APIs</strong>
+          <p class="muted" style="font-size:0.86rem;margin-top:4px;">TikTok, YouTube (Data &amp; Analytics), and VK Video.</p>
+        </div>
+        <div class="stat-card">
+          <small>Credential Storage</small>
+          <strong>Windows DPAPI</strong>
+          <p class="muted" style="font-size:0.86rem;margin-top:4px;">OAuth tokens stay encrypted locally on the creator's PC.</p>
+        </div>
+        <div class="stat-card">
+          <small>Publishing Safety</small>
+          <strong>Explicit Review</strong>
+          <p class="muted" style="font-size:0.86rem;margin-top:4px;">Manual privacy picker (no default) + automated preflight linter.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Core Capabilities</h2>
+        <div class="grid-3">
+          <article class="feature-card">
+            <span class="tag">TikTok API</span>
+            <h3>Compliant Direct Post &amp; Inbox</h3>
+            <p>Queries live <code>creator_info</code>, renders inline MP4 preview, enforces manual privacy selection, interaction toggles, commercial content disclosure, and Music Usage Confirmation.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tag">Multi-Platform</span>
+            <h3>Unified Publishing Queue</h3>
+            <p>Stages drafts with titles, captions, tags, covers, and scheduled release times for YouTube Shorts/Long, TikTok, and VK Clips (<code>wallpost=0</code>) from one local SQLite database.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tag">Quality Control</span>
+            <h3>Preflight Linter &amp; Backups</h3>
+            <p>Checks caption lengths, missing MP4/cover assets, schedule validity, and blocks accidental third-party boilerplate links before queuing uploads. Includes hot SQLite backups.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tag">Analytics</span>
+            <h3>Creator Metrics &amp; Retention</h3>
+            <p>Reads the creator's own TikTok Display API counters and YouTube Analytics retention curves to compare hooks, completion rates, and audience growth over time.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tag">Security</span>
+            <h3>OAuth 2.0 + PKCE</h3>
+            <p>All account connections use standard browser OAuth with PKCE on loopback <code>127.0.0.1</code>. No passwords are ever collected or stored by Kadr Video Studio.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tag">Transparency</span>
+            <h3>Full User Ownership</h3>
+            <p>No third-party cloud database, no watermarks, no ad injection. Creators can revoke permissions in platform settings and wipe all local data by deleting <code>data/</code>.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel section">
+        <h2>Platform Integration Matrix</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Official Scopes / APIs</th>
+                <th>Capabilities</th>
+                <th>Privacy Safeguard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>TikTok</strong></td>
+                <td>Login Kit, Display API, Content Posting API (<code>user.info.basic</code>, <code>video.list</code>, <code>video.upload</code>, <code>video.publish</code>)</td>
+                <td>Profile &amp; video stats, Direct Post composer, Inbox drafts, creator capability checks.</td>
+                <td>No default privacy; Branded Content blocks <code>SELF_ONLY</code>; mandatory Music Usage Confirmation.</td>
+              </tr>
+              <tr>
+                <td><strong>YouTube</strong></td>
+                <td>YouTube Data API v3 &amp; YouTube Analytics API</td>
+                <td>Resumable uploads, scheduling, thumbnails, metadata hygiene, retention &amp; channel analytics.</td>
+                <td>Owned channel verification before upload; CSRF/Origin protection on local API.</td>
+              </tr>
+              <tr>
+                <td><strong>VK Video</strong></td>
+                <td>VK API <code>video.save</code> &amp; <code>video.get</code></td>
+                <td>Scheduled video uploads and view/engagement tracking for managed communities.</td>
+                <td>Always uploads with <code>wallpost=0</code> — never posts to personal wall or stories.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel section">
+        <h2>How Kadr Video Studio Works</h2>
+        <ol class="steps">
+          <li>
+            <div>
+              <strong>Connect your own account via OAuth 2.0 + PKCE</strong>
+              <p class="muted">Authorize only channels or profiles you own inside your regular browser. Tokens return to the local loopback callback and are encrypted with Windows DPAPI.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Stage media &amp; run the preflight linter</strong>
+              <p class="muted">Attach a local MP4 and cover image, write captions/tags, and verify platform character limits, media integrity, and link cleanliness automatically.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Review, confirm, and publish explicitly</strong>
+              <p class="muted">Inspect the video preview, pick visibility manually (no preselected default on TikTok), configure interaction and commercial disclosure toggles, accept Music Usage Confirmation, and click Publish.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Track performance locally</strong>
+              <p class="muted">View views, likes, comments, shares, and retention curves in local reports stored exclusively on your computer.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </div>
+
+    <footer class="page-footer">
+      <span><strong>Kadr Video Studio</strong> — Local-first Windows desktop video studio.</span>
+      <div class="links">
+        <a href="./features.html">Features</a>
+        <a href="./composer.html">Compliance Demo</a>
+        <a href="./guide.html">Setup Guide</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </main>
 </body>
 </html>
