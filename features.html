@@ -73,7 +73,7 @@
           <li><span class="mark">✓</span><span>Displays creator avatar, nickname, username, and <code>max_video_post_duration_sec</code> before submission.</span></li>
           <li><span class="mark">✓</span><span>Renders an inline local MP4 video preview directly inside the composer (<code>/api/drafts/&lt;id&gt;/preview</code>).</span></li>
           <li><span class="mark">✓</span><span>Privacy selector starts empty with <strong>no default value</strong>; user must pick explicitly from creator-allowed options.</span></li>
-          <li><span class="mark">✓</span><span>Comment, Duet, and Stitch checkboxes start unchecked or match creator-allowed limits, respecting disabled states from TikTok.</span></li>
+          <li><span class="mark">✓</span><span>Comment, Duet, and Stitch checkboxes start <strong>unchecked</strong> by default and respect disabled states from TikTok.</span></li>
           <li><span class="mark">✓</span><span>Commercial Content Disclosure supports <em>Your Brand</em> and <em>Branded Content</em>, automatically disallowing <code>SELF_ONLY</code> visibility for branded content.</span></li>
           <li><span class="mark">✓</span><span>Explicit TikTok Music Usage Confirmation checkbox keeps the Publish button disabled until acknowledged.</span></li>
         </ul>
@@ -121,7 +121,8 @@
         <h2>Try the Compliance Flow Live</h2>
         <p class="muted">Reviewers and users can inspect and test the exact client-side TikTok Direct Post rules without installing the app or signing in.</p>
         <div class="actions">
-          <a class="btn primary" href="./composer.html">Open Interactive Compliance Demo</a>
+          <a class="btn primary" target="_blank" rel="noopener" href="https://github.com/empath19951710-svg/kadr-studio/releases/tag/v2.0.0">Download v2.0.0 (MIT)</a>
+          <a class="btn" href="./composer.html">Open Interactive Compliance Demo</a>
           <a class="btn" href="./guide.html">View Setup Guide</a>
         </div>
       </section>
