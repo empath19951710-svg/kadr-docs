@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141519">
+  <title>Features &amp; APIs — Kadr Video Studio</title>
+  <link rel="icon" type="image/x-icon" href="./favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
+  <link rel="icon" type="image/png" sizes="1024x1024" href="./kadr_icon_1024.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="./">
+      <img class="brand-icon" src="./kadr_icon_1024.png" alt="Kadr Video Studio icon" width="36" height="36">
+      <span class="brand-text">
+        <strong>Kadr Video Studio</strong>
+        <small>Desktop App · Documentation</small>
+      </span>
+    </a>
+    <div class="nav-label">Workspace</div>
+    <nav class="side-nav" aria-label="Primary">
+      <a href="./"><span class="ico">▦</span>Overview</a>
+      <a href="./features.html" aria-current="page"><span class="ico">◈</span>Features &amp; APIs</a>
+      <a href="./composer.html"><span class="ico">♪</span>Compliance Demo</a>
+      <a href="./guide.html"><span class="ico">▤</span>Setup Guide</a>
+    </nav>
+    <hr class="nav-divider">
+    <div class="nav-label">Legal</div>
+    <nav class="side-nav" aria-label="Legal">
+      <a href="./privacy.html"><span class="ico">⛨</span>Privacy Policy</a>
+      <a href="./terms.html"><span class="ico">§</span>Terms of Service</a>
+    </nav>
+    <footer class="side-footer">
+      <span>Windows Desktop · v2</span>
+      <span>Local DPAPI Storage</span>
+      <span>© 2026 Kadr Video Studio</span>
+    </footer>
+  </aside>
+
+  <main class="shell">
+    <header class="topbar">
+      <span>Kadr Video Studio · Technical Features &amp; API Architecture</span>
+      <div class="topbar-badges">
+        <span class="pill"><i></i>Desktop Loopback OAuth</span>
+      </div>
+    </header>
+
+    <div class="page">
+      <h1>Features &amp; API Architecture</h1>
+      <p class="lead">Detailed overview of how Kadr Video Studio interacts with official platform APIs while keeping every draft, media file, and token on the creator's own Windows machine.</p>
+
+      <section class="panel section">
+        <h2>1. TikTok Integration (Content Posting, Display &amp; Login Kit)</h2>
+        <p>Kadr Video Studio integrates three TikTok products strictly for accounts owned and explicitly authorized by the desktop user:</p>
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="feature-card">
+            <span class="tag">user.info.basic · video.list</span>
+            <h3>Login Kit &amp; Display API</h3>
+            <p>Authenticates the creator via OAuth 2.0 + PKCE (S256), retrieves basic profile details (avatar, display name), and pulls public performance counters (views, likes, comments, shares) for the creator's own videos.</p>
+          </div>
+          <div class="feature-card">
+            <span class="tag">video.publish · video.upload</span>
+            <h3>Content Posting API</h3>
+            <p>Queries <code>/v2/post/creator_info/query/</code> before every submission to honor current account privacy options, interaction limits, and max duration. Supports both Direct Post and Inbox Draft upload modes.</p>
+          </div>
+        </div>
+        <h3>Direct Post Compliance Checklist</h3>
+        <ul class="checklist">
+          <li><span class="mark">✓</span><span>Displays creator avatar, nickname, username, and <code>max_video_post_duration_sec</code> before submission.</span></li>
+          <li><span class="mark">✓</span><span>Renders an inline local MP4 video preview directly inside the composer (<code>/api/drafts/&lt;id&gt;/preview</code>).</span></li>
+          <li><span class="mark">✓</span><span>Privacy selector starts empty with <strong>no default value</strong>; user must pick explicitly from creator-allowed options.</span></li>
+          <li><span class="mark">✓</span><span>Comment, Duet, and Stitch checkboxes start unchecked or match creator-allowed limits, respecting disabled states from TikTok.</span></li>
+          <li><span class="mark">✓</span><span>Commercial Content Disclosure supports <em>Your Brand</em> and <em>Branded Content</em>, automatically disallowing <code>SELF_ONLY</code> visibility for branded content.</span></li>
+          <li><span class="mark">✓</span><span>Explicit TikTok Music Usage Confirmation checkbox keeps the Publish button disabled until acknowledged.</span></li>
+        </ul>
+      </section>
+
+      <section class="panel section">
+        <h2>2. YouTube Data &amp; Analytics Integration</h2>
+        <p>Supports separate Brand Channels independently (for example, Russian and English editions of the same educational series) using official resumable uploads via Google OAuth 2.0:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Module</th><th>Function</th><th>Safety Control</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Resumable Uploader</td><td>Transfers MP4 files in 4 MB chunks with automatic resume after restarts.</td><td>Verifies owned channel ID before opening upload session.</td></tr>
+              <tr><td>Metadata Manager</td><td>Sets title, description, tags, custom cover thumbnail, and future <code>publishAt</code>.</td><td>Rejects <code>&lt;&gt;</code> characters, enforces YouTube byte/length limits.</td></tr>
+              <tr><td>Analytics Reader</td><td>Pulls views, engaged views, watch minutes, subscriber deltas, and retention curves.</td><td>Strictly read-only snapshots stored inside local SQLite.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel section">
+        <h2>3. Local-First Reliability &amp; Preflight Linter</h2>
+        <div class="grid-3" style="margin-top:12px;">
+          <div class="feature-card">
+            <span class="tag">preflight.py</span>
+            <h3>Pre-Publish Validation</h3>
+            <p>Scans every draft for empty titles, oversized TikTok captions (<code>&gt;2200</code>), missing MP4/covers, duplicate URLs, and unwanted third-party boilerplate before arming autopilot.</p>
+          </div>
+          <div class="feature-card">
+            <span class="tag">SQLite WAL</span>
+            <h3>Hot Backups &amp; Integrity</h3>
+            <p>Uses SQLite's online backup API with <code>PRAGMA quick_check</code> and retains 7 daily encrypted-free source &amp; DB snapshots (tokens excluded from code zips).</p>
+          </div>
+          <div class="feature-card">
+            <span class="tag">Security</span>
+            <h3>Host &amp; CSRF Protection</h3>
+            <p>Local HTTP server binds strictly to <code>127.0.0.1</code>, enforces strict CSP headers, validates <code>Host</code> / <code>Origin</code> / <code>X-Kadr</code> on mutating routes, and encrypts tokens with Windows DPAPI.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel section">
+        <h2>Try the Compliance Flow Live</h2>
+        <p class="muted">Reviewers and users can inspect and test the exact client-side TikTok Direct Post rules without installing the app or signing in.</p>
+        <div class="actions">
+          <a class="btn primary" href="./composer.html">Open Interactive Compliance Demo</a>
+          <a class="btn" href="./guide.html">View Setup Guide</a>
+        </div>
+      </section>
+    </div>
+
+    <footer class="page-footer">
+      <span><strong>Kadr Video Studio</strong> — Local-first Windows desktop video studio.</span>
+      <div class="links">
+        <a href="./">Overview</a>
+        <a href="./composer.html">Compliance Demo</a>
+        <a href="./guide.html">Setup Guide</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
