@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141519">
+  <title>Setup Guide — Kadr Video Studio</title>
+  <link rel="icon" type="image/x-icon" href="./favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
+  <link rel="icon" type="image/png" sizes="1024x1024" href="./kadr_icon_1024.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="./">
+      <img class="brand-icon" src="./kadr_icon_1024.png" alt="Kadr Video Studio icon" width="36" height="36">
+      <span class="brand-text">
+        <strong>Kadr Video Studio</strong>
+        <small>Desktop App · Documentation</small>
+      </span>
+    </a>
+    <div class="nav-label">Workspace</div>
+    <nav class="side-nav" aria-label="Primary">
+      <a href="./"><span class="ico">▦</span>Overview</a>
+      <a href="./features.html"><span class="ico">◈</span>Features &amp; APIs</a>
+      <a href="./composer.html"><span class="ico">♪</span>Compliance Demo</a>
+      <a href="./guide.html" aria-current="page"><span class="ico">▤</span>Setup Guide</a>
+    </nav>
+    <hr class="nav-divider">
+    <div class="nav-label">Legal</div>
+    <nav class="side-nav" aria-label="Legal">
+      <a href="./privacy.html"><span class="ico">⛨</span>Privacy Policy</a>
+      <a href="./terms.html"><span class="ico">§</span>Terms of Service</a>
+    </nav>
+    <footer class="side-footer">
+      <span>Windows Desktop · v2</span>
+      <span>Local DPAPI Storage</span>
+      <span>© 2026 Kadr Video Studio</span>
+    </footer>
+  </aside>
+
+  <main class="shell">
+    <header class="topbar">
+      <span>Kadr Video Studio · Setup, Publishing &amp; Data Control Guide</span>
+      <div class="topbar-badges">
+        <span class="pill"><i></i>Windows 10 / 11</span>
+      </div>
+    </header>
+
+    <div class="page">
+      <h1>Setup &amp; User Guide</h1>
+      <p class="lead">Everything needed to run Kadr Video Studio locally on Windows, authorize your creator accounts securely, publish videos, and revoke access at any time.</p>
+
+      <section class="panel section">
+        <h2>System Requirements</h2>
+        <div class="grid-3" style="margin-top:12px;">
+          <div class="stat-card">
+            <small>Operating System</small>
+            <strong>Windows 10/11</strong>
+            <p class="muted" style="font-size:0.84rem;margin-top:4px;">Required for native DPAPI token encryption.</p>
+          </div>
+          <div class="stat-card">
+            <small>Runtime</small>
+            <strong>Python 3.11+</strong>
+            <p class="muted" style="font-size:0.84rem;margin-top:4px;">Standard library HTTP server &amp; SQLite3.</p>
+          </div>
+          <div class="stat-card">
+            <small>Network Binding</small>
+            <strong>127.0.0.1:8765</strong>
+            <p class="muted" style="font-size:0.84rem;margin-top:4px;">Localhost-only interface; never exposed publicly.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel section">
+        <h2>Quick Start Workflow</h2>
+        <ol class="steps">
+          <li>
+            <div>
+              <strong>Start the local desktop service</strong>
+              <p class="muted">Launch Kadr Video Studio via its Windows PowerShell service script. The interface opens on <code>http://127.0.0.1:8765</code>.</p>
+              <pre><code>.\Start-Kadr.ps1</code></pre>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Configure &amp; connect TikTok (OAuth 2.0 + PKCE)</strong>
+              <p class="muted">Open <strong>Settings → TikTok</strong>, enter your registered Client Key and Client Secret, and click <em>Sign in with TikTok</em>. Authorization happens directly on <code>tiktok.com</code> and returns to the loopback URI <code>http://127.0.0.1:8765/oauth/tiktok</code>.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Stage a draft &amp; inspect preflight checks</strong>
+              <p class="muted">Create a draft with title, caption, optional tags, MP4 file, and cover image. Call <code>GET /api/preflight</code> or open the Drafts view to verify there are zero errors before publishing.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong>Publish explicitly via the TikTok Composer</strong>
+              <p class="muted">Open the <strong>TikTok</strong> tab, verify the loaded creator profile and inline video preview, manually select privacy level, set interaction &amp; commercial content disclosure options, accept Music Usage Confirmation, and click Publish (or Send to Inbox Drafts).</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="panel section">
+        <h2>Revoking Access &amp; Deleting Local Data</h2>
+        <p>Because Kadr Video Studio stores no cloud data on external servers, you retain complete control at every step:</p>
+        <ul class="checklist">
+          <li><span class="mark">1</span><span><strong>Revoke TikTok access:</strong> TikTok app → Profile → Menu → Settings and privacy → Security &amp; permissions → Manage app permissions → remove <em>Kadr Video Studio</em>.</span></li>
+          <li><span class="mark">2</span><span><strong>Revoke Google / YouTube access:</strong> Google Account → Security → Third-party apps &amp; services → remove access.</span></li>
+          <li><span class="mark">3</span><span><strong>Delete all local data:</strong> Stop the local service and delete the local <code>data/</code> folder containing <code>studio.sqlite3</code> and cached media files.</span></li>
+        </ul>
+      </section>
+
+      <section class="panel section">
+        <h2>Troubleshooting</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Issue</th><th>Cause</th><th>Resolution</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Direct Post returns <code>unaudited_client</code></td>
+                <td>App is running in TikTok Sandbox or awaiting Production audit.</td>
+                <td>Use <em>Send to Inbox Drafts</em> until Production approval is granted, then switch credentials to the Production app key.</td>
+              </tr>
+              <tr>
+                <td>Publish button stays disabled</td>
+                <td>One or more mandatory TikTok fields are incomplete.</td>
+                <td>Ensure caption is 1–2200 chars, privacy level is manually chosen, commercial disclosure is valid, and Music Usage Confirmation is checked.</td>
+              </tr>
+              <tr>
+                <td>Preflight blocks auto-publish</td>
+                <td>Draft contains forbidden boilerplate or missing MP4 asset.</td>
+                <td>Inspect <code>/api/preflight</code> JSON, fix the flagged error, and re-arm the draft.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <footer class="page-footer">
+      <span><strong>Kadr Video Studio</strong> — Local-first Windows desktop video studio.</span>
+      <div class="links">
+        <a href="./">Overview</a>
+        <a href="./features.html">Features</a>
+        <a href="./composer.html">Compliance Demo</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
