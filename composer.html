@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141519">
+  <title>Interactive Compliance Demo — Kadr Video Studio</title>
+  <link rel="icon" type="image/x-icon" href="./favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
+  <link rel="icon" type="image/png" sizes="1024x1024" href="./kadr_icon_1024.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./docs.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="./">
+      <img class="brand-icon" src="./kadr_icon_1024.png" alt="Kadr Video Studio icon" width="36" height="36">
+      <span class="brand-text">
+        <strong>Kadr Video Studio</strong>
+        <small>Desktop App · Documentation</small>
+      </span>
+    </a>
+    <div class="nav-label">Workspace</div>
+    <nav class="side-nav" aria-label="Primary">
+      <a href="./"><span class="ico">▦</span>Overview</a>
+      <a href="./features.html"><span class="ico">◈</span>Features &amp; APIs</a>
+      <a href="./composer.html" aria-current="page"><span class="ico">♪</span>Compliance Demo</a>
+      <a href="./guide.html"><span class="ico">▤</span>Setup Guide</a>
+    </nav>
+    <hr class="nav-divider">
+    <div class="nav-label">Legal</div>
+    <nav class="side-nav" aria-label="Legal">
+      <a href="./privacy.html"><span class="ico">⛨</span>Privacy Policy</a>
+      <a href="./terms.html"><span class="ico">§</span>Terms of Service</a>
+    </nav>
+    <footer class="side-footer">
+      <span>Windows Desktop · v2</span>
+      <span>Local DPAPI Storage</span>
+      <span>© 2026 Kadr Video Studio</span>
+    </footer>
+  </aside>
+
+  <main class="shell">
+    <header class="topbar">
+      <span>Kadr Video Studio · Interactive TikTok Compliance Demo</span>
+      <div class="topbar-badges">
+        <span class="pill accent" id="sim-status-badge">Incomplete</span>
+      </div>
+    </header>
+
+    <div class="page">
+      <h1>TikTok Direct Post Compliance Demo</h1>
+      <p class="lead">Test the exact client-side validation rules enforced inside the Kadr Video Studio desktop composer. No sign-in is required and no data leaves your browser.</p>
+
+      <section class="sim-grid section">
+        <form id="compliance-sim" class="panel" onsubmit="return false;">
+          <h2>Simulated Composer Controls</h2>
+          <p class="muted" style="font-size:0.86rem;margin-bottom:14px;">Creator profile loaded dynamically via <code>/v2/post/creator_info/query/</code> in the desktop app (example shown below).</p>
+
+          <label class="field">
+            <span>Caption (editable before publish)</span>
+            <textarea id="sim-caption" placeholder="Describe your video...">3 stacked balls (9:3:1 kg): why does the top one fly 12x higher?</textarea>
+            <div class="counter-line">
+              <span>Max 2200 characters</span>
+              <span id="sim-count">0 / 2200</span>
+            </div>
+          </label>
+
+          <label class="field">
+            <span>Who can watch this video (manual selection, no default)</span>
+            <select id="sim-privacy">
+              <option value="">— Select privacy level —</option>
+              <option value="PUBLIC_TO_EVERYONE">Everyone (PUBLIC_TO_EVERYONE)</option>
+              <option value="MUTUAL_FOLLOW_FRIENDS">Friends (MUTUAL_FOLLOW_FRIENDS)</option>
+              <option value="SELF_ONLY">Only me (SELF_ONLY)</option>
+            </select>
+          </label>
+
+          <div class="check-box">
+            <strong style="font-size:0.88rem;">Allow users to:</strong>
+            <label class="check-row"><input type="checkbox" id="sim-comment"> Comment</label>
+            <label class="check-row"><input type="checkbox" id="sim-duet"> Duet</label>
+            <label class="check-row"><input type="checkbox" id="sim-stitch"> Stitch</label>
+          </div>
+
+          <div class="check-box">
+            <label class="check-row">
+              <input type="checkbox" id="sim-disclose">
+              <span><strong>Disclose video content</strong> (commercial content disclosure)</span>
+            </label>
+            <div class="sub-checks" id="sim-disclose-sub" hidden>
+              <label class="check-row"><input type="checkbox" id="sim-own-brand"> <span><strong>Your Brand</strong> — promoting yourself or your own business</span></label>
+              <label class="check-row"><input type="checkbox" id="sim-branded"> <span><strong>Branded Content</strong> — paid partnership with another brand</span></label>
+              <p class="muted" id="sim-brand-hint" hidden style="font-size:0.8rem;color:#ffc2a3;">Branded Content visibility cannot be private (<code>SELF_ONLY</code> is disabled).</p>
+            </div>
+          </div>
+
+          <div class="check-box">
+            <label class="check-row">
+              <input type="checkbox" id="sim-music">
+              <span>By posting, you agree to TikTok's <a class="policy-link" target="_blank" rel="noopener" href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en">Music Usage Confirmation</a>.</span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="sim-publish" class="btn primary" disabled>Publish to TikTok (Direct Post)</button>
+            <button type="button" id="sim-inbox" class="btn" disabled>Send to TikTok Inbox Drafts</button>
+          </div>
+          <p class="muted" style="font-size:0.8rem;margin-top:10px;">After publishing in the desktop app, processing inside TikTok may take a few minutes before appearing on the profile.</p>
+          <div class="panel" id="sim-result" hidden style="margin-top:14px;background:#1f2821;border-color:#3a573f;font-size:0.88rem;"></div>
+        </form>
+
+        <div class="panel">
+          <h2>Live Validation Checklist</h2>
+          <p class="muted" style="font-size:0.86rem;">Every rule updates instantly as you interact with the controls:</p>
+          <ul class="checklist" id="sim-checklist"></ul>
+
+          <h3>Real Desktop Preview</h3>
+          <figure class="shot-frame" style="margin-top:10px;">
+            <img src="./assets/tiktok-composer.png" alt="Actual Kadr Video Studio TikTok composer screenshot" width="1280" height="900">
+            <figcaption class="shot-caption">Screenshot captured from Kadr Video Studio running on Windows (<code>127.0.0.1:8765/#tiktok</code>).</figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <footer class="page-footer">
+      <span><strong>Kadr Video Studio</strong> — Local-first Windows desktop video studio.</span>
+      <div class="links">
+        <a href="./">Overview</a>
+        <a href="./features.html">Features</a>
+        <a href="./guide.html">Setup Guide</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
